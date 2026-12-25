@@ -1,0 +1,31 @@
+{
+ "schema": 2,
+ "student": "P76151385",
+ "email": "ho.ting447788@gmail.com",
+ "head": "f2f08c63bfeeb74abd1406485f9f69c7bcdc0cbe",
+ "base": "b026c147bf3cff1ea9c5e27d0fa438d136127952",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-enc/routines.S"
+ ],
+ "change_sha256": "1b10bd535ee24011a86e2d3c9211bc09e26aa7890dc9226dad1a441cd402e0cc",
+ "questions": [
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 31,
+   "exercise": null,
+   "quote": "    slli    a0, a0, 12",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "This instruction shifts funct3 in a0 to bits 14 through 12 of the S-type instruction. Without it, each call would take one fewer cycle on T1 because we execute one fewer instruction. However, the resulting instruction encoding could be incorrect."
+  },
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 85,
+   "exercise": null,
+   "quote": "    ori     a0, a0, 0x6f",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "In quiz_mk_j, this instruction uses a0 to store the JAL opcode 0x6F while preserving the rd field.\n Without it, each call would take one fewer cycle on T1, but the generated instruction would be incorrect."
+  }
+ ],
+ "answered_at": "2026-12-25T16:24:01+0800"
+}

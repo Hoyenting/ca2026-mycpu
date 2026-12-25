@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "P76151385",
+ "email": "ho.ting447788@gmail.com",
+ "head": "0c98ea512a18f4fb9498be8d7ef2b8caf66aeed8",
+ "base": "f2f08c63bfeeb74abd1406485f9f69c7bcdc0cbe",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "9e9cd4fbe6fbe030236cc1bb17d49b93c992e3751ea110e70c241e9feedd922b",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+   "line": 179,
+   "exercise": "2.1",
+   "quote": "      Kind.Jalr   -> writes(ResultSource.Link).copy(jalr = true),",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "or jalr ra, 0(t0), this line sets jalr to true, rdWrite to true, and rdSource to ResultSource.Link.F\nIt writes PC + 4 into ra and jumps to the target address in t0 with bit 0 cleared. If rdSource is wrong, the rv32ui-jalr test in RiscvTestsSpec fails because ra contains the wrong return address."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 244,
+   "exercise": "2.5",
+   "quote": "  io.busy := state =/= DivState.Idle",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "I use =/= because io.busy must be true whenever the divider is not in DivState.Idle.\n This includes Setup, Iterate, and Finish. If I used state === DivState.Iterate instead, io.busy would incorrectly become false during Setup and Finish, even though the divider is still processing the request."
+  }
+ ],
+ "answered_at": "2026-12-26T02:37:05+0800"
+}
